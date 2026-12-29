@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>坤蛋 · 赶 due 节律调整器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#22251e;font:16px/1.7 system-ui,sans-serif}main,header,footer{width:min(1140px,91%);margin:auto}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}header{height:84px;border-bottom:1px solid #cccfc2}strong{font-size:22px}strong:before{content:'';display:inline-block;background:#ffbd38;border:2px solid;border-radius:55% 55% 48% 48%/65% 65% 40% 40%;width:17px;height:22px;vertical-align:-4px;margin-right:9px}a{color:inherit;text-decoration:none;font-size:14px}a:hover{text-decoration:underline}article{display:grid;grid-template-columns:46% 54%;align-items:center;padding:44px 0 64px}small{font:bold 12px monospace;letter-spacing:1.4px}h1{font-size:clamp(80px,9vw,136px);line-height:1;margin:23px 0;letter-spacing:-.08em}h2{font-size:clamp(25px,2.3vw,36px);line-height:1.45;margin:14px 0}p{color:#606459;max-width:420px}button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #c6caba;background:transparent;color:inherit;border-radius:30px;padding:10px 20px}button:hover{background:white}button:disabled{opacity:.45;cursor:default}#start{background:#24271f;color:white;padding:14px 30px;margin:14px 8px 0 0}#start:hover{background:#43503a}.stage{background:radial-gradient(#77866030 1px,transparent 1.2px) 0 0/18px 18px,#e4ebd7;border-radius:30px;text-align:center;padding:24px 12px 20px;overflow:hidden}.stage small{display:block;color:#525d44}#speech{height:66px;display:grid;place-items:center;font-size:15px;font-weight:600}.device{width:260px;height:316px;position:relative;margin:12px auto 36px;isolation:isolate}.shell{width:100%;height:100%;padding:0;border:none;border-radius:50% 50% 48% 48%/61% 61% 39% 39%;background:radial-gradient(ellipse at 36% 23%,#ffe0c6 0%,#f8c79f 38%,#efb286 67%,#d4946d 87%,#b67c58);box-shadow:inset 3px 4px 8px #fff0de99,inset -7px -12px 18px #93533333,0 26px 18px -19px #49543c88;display:grid;place-content:center;transform-origin:50% 92%}.shell:hover{background-color:#f4bd93}.stage{container-type:inline-size}.wing{position:absolute;width:112px;height:134px;left:-78px;top:117px;z-index:-1;filter:drop-shadow(0 5px 3px #59493021);pointer-events:none}.wing.r{left:auto;right:-78px;transform:scaleX(-1)}@container(max-width:440px){.device{zoom:.8}}@container(max-width:342px){.device{zoom:.69}}@container(max-width:295px){.device{zoom:.59}}canvas{background:#bed3a0;border:7px solid #292e25;box-shadow:0 2px 2px white,inset 2px 3px 8px #47594075;width:164px;height:134px;border-radius:34px;image-rendering:pixelated;margin-top:26px}.shell:after{content:'• • •';font-size:12px;color:#a66c4d;position:absolute;bottom:42px;left:0;width:100%}.controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.controls button{font-size:14px;padding:7px 13px;border-color:#aab69a}section{border-top:1px solid #cccfc2;padding:44px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:28px}h3{margin:10px 0 0}.grid p{margin-top:6px}footer{padding:25px 0;border-top:1px solid #cccfc2;font-size:13px}mark{background:#ffda78;padding:2px 7px;border-radius:5px}select{font:inherit;background:white;border:1px solid #ccc;border-radius:12px;padding:12px;max-width:100%}#reply{font-size:21px;font-weight:bold;color:#262922} @media(max-width:800px){article,.grid{grid-template-columns:1fr;gap:24px}article{padding:26px 0}header{height:64px}h1{font-size:66px;margin:12px 0}h2{font-size:23px}p{font-size:15px;margin:8px 0}#start{margin-top:6px}.row{display:block}.stage{padding:16px 6px}.grid{gap:12px}nav{gap:10px}}
+
+article{grid-template-columns:47% 53%}article>div:first-child{padding-right:6%}h1{font-size:clamp(64px,7vw,96px);margin:14px 0}article h2 br:last-child{display:none}article h2{font-size:clamp(21px,2vw,29px)}
+.panel{border-top:1px solid #cccebf;padding-top:14px;margin-top:18px;font-size:14px}
+input,#mode{min-width:0;max-width:100%;width:100%;font:inherit;color:inherit;padding:9px;border:1px solid #cccebf;border-radius:10px;background:#fffefa}
+.fields{display:grid;gap:8px;grid-template-columns:2fr 3fr;margin:7px 0}.fields label{min-width:0}
+.read{font:600 18px monospace;font-variant-numeric:tabular-nums}.panel button,.chat button{font-size:14px;padding:8px 13px}
+.chat{max-width:460px;margin:18px auto 0;border-top:1px solid #c3ccba;padding-top:12px}.chat form{display:flex;gap:6px}.chat button{white-space:nowrap;background:#fffefa}.chat p{font-size:12px;margin:6px auto}.chat .chips{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}.chips button{font-size:12px;background:transparent;padding:4px 9px}
+#speech{overflow-wrap:anywhere}#note{font-size:13px;margin:6px 0;min-height:22px}#dueRead{font-size:15px}#err{color:#913d15}
+@media(max-width:800px){article{grid-template-columns:1fr}article>div:first-child{padding:0}.fields{grid-template-columns:1fr 1.45fr}.fields input{padding:7px 3px;font-size:14px}#dueRead{font-size:13px}}
+
+dialog{border:0;border-radius:24px;background:#fffdf5;color:inherit;padding:26px;width:min(380px,92vw)}dialog::backdrop{background:#20281966}
+.step{display:flex;gap:10px;align-items:center;margin:18px 0}.step input{text-align:center;font-size:24px}.step button{font-size:22px;padding:6px 16px}
+#apply,.controls button:nth-child(4){background:#ffda78;border-color:#e4bd53}
+#editError{color:#953412}.controls button:not(:disabled):hover{box-shadow:0 0 0 2px #66734e}
+.device.win canvas{background:#ffeb84;box-shadow:0 0 32px #ffc225}
+.device.win:after{content:"✦";position:absolute;pointer-events:none;top:5%;left:45%;font-size:30px;color:#ffb400;text-shadow:135px 49px #f5a800,-132px 65px #ffbd19,148px 205px white,-138px 207px white,60px -20px white,-65px -16px #f9b322;animation:shine .5s alternate infinite}
+@keyframes shine{to{transform:translateY(-10px) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.device.win:after{animation:none}}
+</style>
+<header><strong>坤蛋</strong><nav><a href="#demo">体验样机</a><a href="#design">硬件设计</a><a href="#talk">试聊</a></nav></header>
+<main><article><div><small>01 / 桌面陪伴机器人</small><h1>坤蛋</h1><h2>一款对你的毕业<br>负有<mark>零法律责任</mark>的<br>桌面陪伴机器人。</h2><p>你的 Deadline，它的事不关己。<br>不过你一开工，蛋里的鸡也会戴上安全帽。</p><div class="panel">
+<div class="row"><b>长期任务</b><output id="dueRead" class="read"></output></div>
+<div class="fields"><label>任务名<input id="task" maxlength="28" value="毕业论文"></label><label>截止时间<input id="due" type="datetime-local"></label></div>
+<div class="row"><b>今日专注</b><output class="read" id="clock">00:30:00</output></div>
+<div class="fields"><select id="mode" aria-label="计时方式"><option value="down">倒计时</option><option value="up">正计时</option></select><label id="duration"><input type="number" aria-label="时长（分钟）" min="1" max="1439" value="30" id="mins"></label></div>
+<p id="note">默认 30 分钟，可修改。暂停专注不会改变截止时间。</p><div id="err" role="alert"></div>
+<button id="next" hidden>下一段专注</button></div><button id="start">唤醒并开工　↗</button><button id="reset">重置演示</button></div>
+<div class="stage" id="demo"><div id="live" style="font:600 14px monospace;margin-bottom:8px"></div><small id="status">待机 · 交互概念样机</small><div id="speech" aria-live="polite">轻拍蛋壳，叫醒里面的鸡。</div><div class="device"><svg class="wing" viewBox="0 0 112 134" aria-hidden="true">
+<defs>
+<linearGradient id="pearl" x1=".25" y1=".15" x2=".54" y2="1"><stop stop-color="#fff"/><stop offset=".68" stop-color="#fefeff"/><stop offset="1" stop-color="#e1e4ea"/></linearGradient>
+<g id="feathers" fill="url(#pearl)" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#a2a7af" stroke-width="1.7" d="M110 46 C87 24 45 4 20 7 C-3 9 -2 36 16 56 C10 72 24 91 40 96 C39 114 60 129 84 126 Q108 124 110 103Z"/>
+<path fill="none" stroke="#b1b6be" stroke-width="2.1" d="M16 56 Q28 70 46 75 M40 96 Q51 102 63 103"/>
+<path fill="none" stroke="#c0c5cc" stroke-width="2.6" d="M93 83 C59 82 49 50 66 43 C75 39 82 44 84 50"/>
+</g></defs><use href="#feathers"/></svg><svg class="wing r" viewBox="0 0 112 134" aria-hidden="true"><use href="#feathers"/></svg><button class="shell" aria-label="唤醒或拍打坤蛋"><canvas width="76" height="60"></canvas></button></div><div class="controls"><button>拍一下</button><button>暂停</button><button>调专注时长</button><button>完成任务</button></div><div class="controls" style="margin-top:7px"><button>连续摇晃</button><button>调剩余天数</button><button>取消任务</button></div><div style="font-size:12px;color:#525d44;margin-top:12px">点击调整时间，或直接输入数字。长期最多 365 天，专注时长可按分钟自定。</div>
+<div class="chat"><form id="chat"><input id="words" maxlength="80" placeholder="跟蛋里的鸡说句话…" aria-label="跟鸡说句话" required><button>发送</button></form><p>AI 陪伴概念演示 · 本地关键词匹配，未接入模型</p><div class="chips"><button>好无聊</button><button>还剩多久？</button><button>我写完了！</button></div></div></div></article>
+<section id="design"><small>02 / 硬件设计构想</small><h2>赶 due 的桌上，为什么要多放一颗蛋？</h2><p style="max-width:660px">我想给赶 due 的大学生做个桌面搭子。写得顺的时候，它安静地陪着。盯着同一句话改到第五遍，手里总想拨弄点什么的时候，它就派上用场了。</p>
+<div class="grid">
+<div><small>01 / 结构</small><h3>站得稳，也推得动</h3><p>我第一个想到的是不倒翁。把配重放在底部，降低重心，轻轻一推，它就能晃几下再站好。写得无聊了，指尖拨一拨。赶 due 赶到冒火了，拍它一下。蛋壳已经站稳，里面的鸡还在滚第三圈。</p></div>
+<div><small>02 / 造型</small><h3>一只手，刚好握住</h3><p>我想让人顺手把它从桌上捞起来，在掌心转两圈。蛋身最宽处以普通成年人的掌宽为起点，弧面贴合掌心，翅膀避开手指。底部要有足够的配重让它回正，整颗蛋拿久了又不能压手。外壳想试试带细纹的橡胶包覆，指腹划过时能摸到一点起伏。</p></div>
+<div><small>03 / 命名</small><h3>有了鸡和蛋，就差一个梗</h3><p>给大学生做的桌面搭子，我想让它的名字听起来像室友随口起的外号。既然蛋里住着一只鸡，那就借一下「鸡你太美」的梗，叫它「坤蛋」。赶 due 时往桌上一拍，连喊它的名字都能顺便出一口气。</p></div>
+</div>
+<details style="border-top:1px solid #dddcd1;margin-top:22px;padding-top:18px"><summary style="cursor:pointer;font-weight:600">如果做成实物，我会先验证什么？</summary>
+<div class="grid"><div><h3>能稳稳地回来吗？</h3><p>用不同重量的底部配重打样，从正面和侧面轻推，观察回正时间、底座滑移和翅膀是否碰桌。</p></div><div><h3>能分清拍蛋和敲键盘吗？</h3><p>用加速度传感器记录敲键盘、轻拍和连续摇晃的信号，测试误触。轻拍让鸡滚三圈，连续摇晃才让它掏出塑料袋。</p></div><div><h3>握得住，玩久了累吗？</h3><p>做几组宽度和配重不同的样机，邀请不同手型的人单手拿起、转动、摇晃再放回。观察是否需要换手、翅膀有没有硌到指节，再对比光面和细纹橡胶的防滑感与舒适度。</p></div></div></details></section>
+<section id="talk"><small>03 / 角色对话实验</small><h2>跟蛋里的鸡说一句。</h2><p>预设台词演示 · 未接入 AI 或语音</p><select aria-label="选择一句话"><option>我不想写论文了。</option><option>还有三个小时就要交了。</option><option>你能帮我写吗？</option><option>我终于写完了！</option><option>你干什么了？</option></select><p id="reply" aria-live="polite"></p></section><section><small>04 / AI 交互方案 · 待验证</small><h2>“我终于写完了。”<br>这就算交稿了吗？</h2><p>也许只写完了第一段。鸡可以先庆祝，任务结束得由人确认。试着换一句话，看看设备该怎么接。</p>
+<select id="intent" aria-label="切换情境"><option>我终于写完了！</option><option>我写完第一段了。</option><option>我不想写了。</option></select>
+<div class="grid" aria-live="polite"><div><small>01 / 可能的意思</small><h3 id="meaning"></h3></div><div><small>02 / 鸡的回应</small><h3 id="line"></h3></div><div><small>03 / 设备动作</small><h3 id="action"></h3></div></div>
+<p style="max-width:750px">以上为预设分支。计划让模型理解口语、生成短句，由本地程序执行计时和手势反馈。模型超时就保持安静，所有手动操作仍然可用。</p></section>
+<section><small>05 / 原型验证计划</small><h2>笑完以后，能接着写吗？</h2><p style="max-width:740px">邀请正在赶稿的同学分别体验纯动作版和动作加台词版，交换体验顺序。记录从拍蛋到重新输入的时间、误结束任务的次数，再问哪一次回应让人分心。如果台词拖慢了回到任务的速度，就只在用户主动搭话时显示。</p><p>个人项目 · 使用 Codex 辅助编程<br>计时仅在当前页面有效，刷新会恢复示例。当前验证范围为网页交互，尚未进行实体打样或用户测试。</p></section></main><footer>坤蛋 / 赶 due 节律调整器 · 概念原型<a href="#">回到顶部 ↑</a></footer>
+<dialog id="edit"><form id="adjust"><h3 id="editTitle"></h3><div class="step"><button type="button" id="less" aria-label="减一">−</button><input id="amount" aria-labelledby="editTitle" type="number" inputmode="numeric" min="1" required><button type="button" id="more" aria-label="加一">＋</button></div><div class="controlsX" id="presets"></div><p id="hint"></p><div class="row"><button type="button" id="closeEdit">取消</button><button id="apply">应用</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s), c=$('canvas').getContext('2d'), buttons=[...document.querySelectorAll('.controls button')], ink='#23371f',bg='#bed3a0'
+let state=0,timer,roll,pace,prior=1,shakeMotion
+function box(x,y,w,h,color=ink){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function draw(s,angle=0,step=0){
+c.clearRect(0,0,76,60)
+if(!s){box(25,30,7,2);box(44,30,7,2);return}
+c.save();c.translate(38+step,s===2?40:31);c.rotate(angle+(s===2?Math.PI/2:0));c.scale(2,2)
+const rows=['      ### ##','     ########','    ########','   ##       ##','  ##         ##','  #           #',' ##    #    # ##',' #        ##   #',' #       ####  #','##        ##   ##','#  ##           #','#    ###        #','##    #        ##',' ##           ##','  ##         ##','   ###########','      #   #','     ##   ##']
+rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='#'&&(s!==3||y<16))box(x-8,y-9,1,1)}))
+if(s===1){box(-6,-10,12,4);box(-4,-12,8,2);box(-8,-6,16,1);box(-1,-11,1,4,bg)}
+if(s===3){box(-5,7,4,1);box(1,7,4,1);box(1,1,4,4);box(2,1,1,3,bg);box(7,-12,1,3);box(6,-11,3,1)}
+if(s===4){for(const x of [-2,3]){box(x-1,-3,3,1,'#ec7400');box(x,-4,1,3,'#ec7400')}
+for(const x of [-1,1]){box(x*9-1,-1,3,4);box(x*10-1,-3,3,3);box(x*11-1,-5,3,3)}
+box(-4,1,9,10);for(let i=0;i<4;i++)for(let x of [-3,1])box(x,2+i*2,3,1,bg)}
+if(s===6){
+box(-6,-3,4,1);box(3,-3,4,1)
+box(1,-1,12,2);box(2,1,10,9);box(3,1,8,8,bg);box(3,-3,1,3);box(10,-3,1,3);box(5,5,1,3);box(8,4,1,3)
+}
+if(s===7){box(-5,7,11,3,bg);let foot=Math.round(step/3)%2===0?1:-1;box(-3,7,2,2+foot);box(3,7,2,2-foot);box(9,-10,1,4);box(9,-5,1,1)}
+if(s===8){box(-10,6,21,4);box(-9,7,19,1,bg);box(-3,-3,4,2,bg);box(2,-3,4,2,bg);box(-2,-2,3,1);box(3,-2,3,1)}
+c.restore()}
+let victory,burst
+function celebrate(){
+const device=$('.device'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+draw(5);$('#speech').textContent='……交了？'
+let start=performance.now()
+function fireworks(now){
+const t=now-start-360
+if(t>=0){
+if(!device.classList.contains('win')){
+device.classList.add('win');$('#speech').textContent='我就知道我们俩加起来是有点实力的！'
+if(!reduced)burst=device.animate([{transform:'translateY(0)'},{transform:'translateY(-13px) rotate(-5deg)'},{transform:'translateY(0) scale(1.04,.96)'},{transform:'translateY(-9px) rotate(5deg)'},{transform:'translateY(0)'}],{duration:510,iterations:5})
+}
+let beat=reduced?0:Math.sin(t/80)
+draw(4,beat*.16,beat*4)
+for(let i=0;i<22;i++){
+const a=i*2.4,r=24+(reduced?4:(t/42+i*3)%17)
+let x=Math.round(37+Math.cos(a)*r),y=Math.round(29+Math.sin(a)*r*.91)
+box(x,y,2,2,i%2?'#ec7400':'#fff')
+if(i%4===0){box(x-2,y,6,2,'white');box(x,y-2,2,6,'white')}
+}
+}
+victory=requestAnimationFrame(fireworks)}
+victory=requestAnimationFrame(fireworks);timer=setTimeout(()=>set(5),3360)}
+function set(s){
+cancelAnimationFrame(victory);burst?.cancel();$('.device').classList.remove('win')
+
+clearTimeout(timer);clearInterval(pace);shakeMotion?.cancel();cancelAnimationFrame(roll);state=s;draw(s)
+$('#status').textContent=['待机 · 交互概念样机','施工中','已暂停','情境模拟 · 距截止 1 小时','已完成','已完成','手势模拟 · 连续摇晃','情境模拟 · 距截止 1 天','已取消'][s]
+$('#speech').textContent=['轻拍蛋壳，叫醒里面的鸡。','安全帽戴好了。论文交给你了。','我先躺了。','现在开始祈祷，应该还来得及。','我就知道我们俩加起来是有点实力的。','腹肌已下班。','等一下。我找个袋子。','我先走两步。进度条说不定会跟上。','电脑合上了。刚才什么都没发生。'][s]
+$('#start').textContent=s===0?'唤醒并开工　↗':s===2?'继续赶 due':[4,5,8].includes(s)?'设置新任务':'施工中…'
+$('#start').disabled=[1,3,6,7].includes(s)
+buttons.forEach((b,i)=>b.disabled=[2,5].includes(i)?ended:!s||[4,5,6,8].includes(s))
+if(finished&&!ended){buttons[1].disabled=true;$('#start').disabled=true;$('#start').textContent='本段已结束'};buttons[1].textContent=s===2?'继续':'暂停'
+if(s===7){let phase=0;pace=setInterval(()=>{phase+=.32;draw(7,Math.sin(phase*4)*.08,Math.round(16*Math.sin(phase)))},90)}
+if(s===4)celebrate()}
+function tap(){if(!state)return begin();if([4,5,6,8].includes(state))return
+clearInterval(pace);cancelAnimationFrame(roll);$('.shell').animate([{rotate:'0deg'},{rotate:'12deg'},{rotate:'-8deg'},{rotate:'3deg'},{rotate:'0deg'}],700)
+let start=performance.now();function frame(t){let p=Math.min(1,Math.max(0,(t-start-160)/1200));draw(state,6*Math.PI*p);if(p<1)roll=requestAnimationFrame(frame);else if(state===7){if(preview)set(7);else showReal()}}roll=requestAnimationFrame(frame)}
+$('.shell').onclick=buttons[0].onclick=tap
+const due=$('#due'),mode=$('#mode'),mins=$('#mins'),note=$('#note'),clock=$('#clock'),next=$('#next')
+let running=false,elapsed=0,since=0,finished=false,ended=false,preview=0,active=false
+function stamp(ms){let n=Math.max(0,Math.floor(ms/1000));return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function used(){return elapsed+(running?Date.now()-since:0)}
+function stop(){elapsed=used();running=false}
+const day=86400000
+function localDate(d){return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+let precise=null
+function left(){return (precise??new Date(due.value).getTime())-Date.now()}
+function days(n){precise=Date.now()+n*day;due.value=localDate(new Date(precise));due.max=localDate(new Date(Date.now()+365*day))}
+const edit=$('#edit'),amount=$('#amount')
+let longEdit=false
+function openEdit(long){
+longEdit=long
+amount.max=long?365:1439
+$('#less').setAttribute('aria-label',long?'减一天':'减十五分钟')
+$('#more').setAttribute('aria-label',long?'加一天':'加十五分钟')
+amount.value=long?Math.min(365,Math.max(1,Math.ceil(left()/day)||1)):Number(mins.value)||30
+$('#editTitle').textContent=long?'长期倒计时 · 天':'短期倒计时 · 分钟'
+$('#hint').textContent=long?'输入 1–365 天，从应用时起算。今日专注不变。':'每次加减 15 分钟，也可直接输入。应用后切换为倒计时，重新计算本段，交稿时间不变。'
+const presets=$('#presets');presets.replaceChildren()
+for(const n of long?[1,7,30,365]:[30,60,90]){
+const b=document.createElement('button');b.type='button';b.textContent=long?n:n+' 分钟';b.style.padding='6px 12px';b.onclick=()=>amount.value=n;presets.append(b)}
+edit.showModal();amount.focus();amount.select()}
+function bump(n){amount.value=Math.max(1,Math.min(+amount.max,Math.trunc(+amount.value)+n*(longEdit?1:15)))}
+$('#less').onclick=()=>bump(-1);$('#more').onclick=()=>bump(1);$('#closeEdit').onclick=()=>edit.close()
+$('#adjust').onsubmit=e=>{e.preventDefault()
+if(!amount.checkValidity()||ended)return
+if(longEdit){days(+amount.value);if(running)showReal()}
+else{mode.value='down';mins.value=amount.value;elapsed=0;since=Date.now();finished=false;next.hidden=true;configure()
+if(active){clearTimeout(preview);preview=0;unlock(false);if(running)showReal();else set(2)}}
+$('#err').textContent='';tick();edit.close()}
+
+function limit(){return mode.value==='up'?86400000:Number(mins.value)*60000}
+function realState(){return left()<=3600000?3:left()<=86400000?7:1}
+function tick(){
+const t=left(),u=used(),l=limit()
+$('#dueRead').textContent=ended?(state===8?'已取消':'已完成'):!Number.isFinite(t)?'请选择日期':t<=0?'已到截止时间':Math.floor(Math.ceil(t/1000)/86400)+' 天 '+stamp(Math.ceil(t/1000)*1000%day)
+clock.textContent=stamp(mode.value==='up'?u:Math.ceil((l-u)/1000)*1000)
+$('#live').textContent=active?'交稿 · '+$('#dueRead').textContent+' ｜ '+(mode.value==='up'?'已专注 ':'本段剩余 ')+clock.textContent:'';if(running&&u>=l){stop();elapsed=l;finished=true;clearTimeout(preview);preview=0;set(2);next.hidden=false;buttons[1].disabled=true;$('#start').disabled=true;$('#start').textContent='本段已结束';$('#speech').textContent='这段写完了。交稿的事你说了算。';note.textContent='本段结束，长期任务仍在计时。';return}
+if(running&&!preview&&state!==6&&state!==realState())showReal()
+}
+function showReal(){clearTimeout(preview);preview=0;set(realState());if(state!==1)$('#status').textContent=left()<=0?'已到截止时间':state===3?'距截止不足一小时':'距截止不足一天'}
+function configure(){mins.parentElement.hidden=mode.value==='up';note.textContent=mode.value==='up'?'从零开始，记录今天的专注时间。':'可直接输入分钟数，暂停不影响长期截止时间。';tick()}
+function unlock(v){for(const el of [mode,mins])el.disabled=!v}
+function reset(){
+clearTimeout(preview);preview=0;running=active=ended=finished=false;elapsed=0;next.hidden=true;unlock(true);due.disabled=$('#task').disabled=false
+days(7)
+$('#task').value='毕业论文';mode.value='down';mins.value=30;$('#words').value='';$('#err').textContent='';set(0);configure()}
+function begin(){
+if(ended){reset();return}
+if(finished)return
+$('#err').textContent=''
+if(!active&&(!(left()>0)||left()>365*day||!$('#task').value.trim())){$('#err').textContent='请填写任务名和未来 365 天内的截止时间。';return}
+if(mode.value==='down'&&(!mins.value||!mins.checkValidity())){$('#err').textContent='请输入少于一天的正整数分钟数。';return}
+active=running=true;since=Date.now();unlock(false);due.disabled=$('#task').disabled=true;showReal();note.textContent='正在进行 · '+$('#task').value+' ｜ 暂停只影响本次专注。';tick()
+if(matchMedia('(max-width:800px)').matches)$('#demo').scrollIntoView({block:'center'})}
+function previewScene(s){clearTimeout(preview);set(s);if(!running)buttons[1].disabled=true;preview=setTimeout(()=>{preview=0;if(running)showReal();else{set(2);if(finished)buttons[1].disabled=true}},3600)}
+function end(s){stop();ended=true;active=false;clearTimeout(preview);preview=0;set(s);next.hidden=true;note.textContent='本段专注 '+stamp(elapsed);tick()}
+$('#start').onclick=begin;$('#reset').onclick=reset
+buttons[1].onclick=()=>{if(!running)return begin();stop();clearTimeout(preview);preview=0;set(2);note.textContent='专注已暂停，交稿倒计时照常走。'}
+buttons[2].onclick=()=>openEdit(false);buttons[3].onclick=()=>end(4)
+buttons[4].onclick=()=>{previewScene(6);shakeMotion=$('.device').animate([{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'rotate(-10deg)'}],{duration:260,iterations:4})}
+buttons[5].onclick=()=>openEdit(true);buttons[6].onclick=()=>end(8)
+next.onclick=()=>{elapsed=0;finished=false;next.hidden=true;unlock(true);set(2);$('#start').textContent='开始下一段';configure()}
+mode.onchange=configure;mins.oninput=tick;due.oninput=()=>{precise=null;tick()};reset();setInterval(tick,250)
+function answer(q){
+if(!active){$('#speech').textContent='先唤醒开工，再来找我聊天。';return}
+const msg=/多久|时间|还剩/.test(q)?'本段已专注 '+stamp(used())+'。我全程在场。':/没写完|写不|不想/.test(q)?'打开 Word 看看，万一它自己写了呢。':/写完|搞定|交了/.test(q)?'我先庆祝一下。交稿了就点「完成任务」。':/无聊|烦|困/.test(q)?'拍我一下。我给你表演一个原地滚三圈。':/帮|代写/.test(q)?'你对一个蛋的期待是不是有点太高了？':/休息|暂停/.test(q)?'你点暂停。我保证比你先躺下。':'嗯。我听着呢。刚才那一下是我在点头。'
+$('#speech').textContent=msg;$('#words').value=''}
+$('#chat').onsubmit=e=>{e.preventDefault();answer($('#words').value.trim())}
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>answer(b.textContent))
+const select=$('select');select.onchange=()=>$('#reply').textContent=['那你打开 Word 看看，万一它自己写了呢。','好消息，我没有这个烦恼。','你对一个蛋的期待是不是有点太高了？','我就知道我们俩加起来是有点实力的。','我没捣乱。'][select.selectedIndex];select.onchange()
+const intent=$('#intent')
+intent.onchange=()=>{const branch=[['可能完稿，也可能只写完一部分','“我先庆祝一下。要收工吗？”','显示「完成」和「继续」，等用户选择。'],['完成了一个小目标','“第一段已竣工。帽子我先不摘。”','点一下头，保持专注状态。'],['可能在抱怨，也可能想休息','“我已经找好躺下的地方了。”','提供暂停入口，不自动暂停。']][intent.selectedIndex];['meaning','line','action'].forEach((id,i)=>$('#'+id).textContent=branch[i])};intent.onchange()
+</script></html>
